@@ -21,9 +21,9 @@ public class GridManager : MonoBehaviour
             for (int x = 0; x < width; x++)
             {
                 Vector3 position = new Vector3(
-                    x * spacing,
-                    y * spacing,
-                    0
+                x * spacing - 2f,
+                y * spacing - 3f,
+                0
                 );
 
                 Instantiate(cellPrefab, position, Quaternion.identity);
