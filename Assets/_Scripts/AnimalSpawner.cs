@@ -15,33 +15,32 @@ public class AnimalSpawner : MonoBehaviour
     {
         yield return null;
 
-        cells = FindObjectsByType<GridCell>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        cells = FindObjectsByType<GridCell>();
 
-        if (cells.Length == 0)
+        if (cells.Length < 2)
         {
-            Debug.LogError("GridCell не найдены. ѕроверь GridManager и prefab GridCell.");
+            Debug.LogError("Ќужно минимум 2 GridCell дл€ теста merge.");
             yield break;
         }
 
         if (animalPrefab == null)
         {
-            Debug.LogError("Animal Prefab не назначен в Inspector.");
+            Debug.LogError("Animal Prefab не назначен.");
             yield break;
         }
 
         if (testAnimal == null)
         {
-            Debug.LogError("Test Animal не назначен в Inspector.");
+            Debug.LogError("Test Animal не назначен.");
             yield break;
         }
 
-        SpawnAnimalInFirstCell();
+        SpawnAnimalInCell(cells[0], testAnimal);
+        SpawnAnimalInCell(cells[1], testAnimal);
     }
 
-    void SpawnAnimalInFirstCell()
+    void SpawnAnimalInCell(GridCell targetCell, AnimalData data)
     {
-        GridCell targetCell = cells[0];
-
         GameObject animalObj = Instantiate(
             animalPrefab,
             targetCell.transform.position,
@@ -50,7 +49,7 @@ public class AnimalSpawner : MonoBehaviour
 
         AnimalView animal = animalObj.GetComponent<AnimalView>();
 
-        animal.Setup(testAnimal);
+        animal.Setup(data);
         animal.currentCell = targetCell;
 
         targetCell.SetAnimal(animal);

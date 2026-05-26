@@ -9,6 +9,8 @@ public class AnimalData : ScriptableObject
     public float pawsPerSecond;
     public int mergeCost;
 
+    public AnimalData nextLevel;
+
     [TextArea(3, 5)]
     public string story;
 }

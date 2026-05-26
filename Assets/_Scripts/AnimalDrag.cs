@@ -38,23 +38,76 @@ public class AnimalDrag : MonoBehaviour
 
         if (nearestCell == null)
         {
-            transform.position = startPosition;
+            ReturnToStart();
             return;
         }
 
         if (nearestCell.IsEmpty())
         {
             MoveToCell(nearestCell);
+            return;
+        }
+
+        AnimalView targetAnimal = nearestCell.currentAnimal;
+
+        if (CanMergeWith(targetAnimal))
+        {
+            MergeWith(targetAnimal, nearestCell);
         }
         else
         {
-            transform.position = startPosition;
+            ReturnToStart();
         }
+    }
+
+    bool CanMergeWith(AnimalView targetAnimal)
+    {
+        if (targetAnimal == null) return false;
+        if (animalView.data == null) return false;
+        if (targetAnimal.data == null) return false;
+
+        return animalView.data == targetAnimal.data && animalView.data.nextLevel != null;
+    }
+
+    void MergeWith(AnimalView targetAnimal, GridCell targetCell)
+    {
+        AnimalData nextData = animalView.data.nextLevel;
+
+        if (animalView.currentCell != null)
+        {
+            animalView.currentCell.Clear();
+        }
+
+        Destroy(targetAnimal.gameObject);
+
+        animalView.Setup(nextData);
+        animalView.currentCell = targetCell;
+        targetCell.SetAnimal(animalView);
+
+        transform.position = targetCell.transform.position;
+    }
+
+    void MoveToCell(GridCell targetCell)
+    {
+        if (animalView.currentCell != null)
+        {
+            animalView.currentCell.Clear();
+        }
+
+        animalView.currentCell = targetCell;
+        targetCell.SetAnimal(animalView);
+
+        transform.position = targetCell.transform.position;
+    }
+
+    void ReturnToStart()
+    {
+        transform.position = startPosition;
     }
 
     GridCell FindNearestCell()
     {
-        GridCell[] cells = FindObjectsByType<GridCell>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        GridCell[] cells = FindObjectsByType<GridCell>();
 
         GridCell nearest = null;
         float minDistance = 0.6f;
@@ -71,18 +124,5 @@ public class AnimalDrag : MonoBehaviour
         }
 
         return nearest;
-    }
-
-    void MoveToCell(GridCell targetCell)
-    {
-        if (animalView.currentCell != null)
-        {
-            animalView.currentCell.Clear();
-        }
-
-        animalView.currentCell = targetCell;
-        targetCell.SetAnimal(animalView);
-
-        transform.position = targetCell.transform.position;
     }
 }
