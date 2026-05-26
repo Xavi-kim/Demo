@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 67ccde5ab107a894e9971673673cda57
+guid: b260ee97a857f9044a7e09cfda6c3e64
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -127,9 +127,9 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: cat 1.6 16x16 animation
+  - name: cat 16x16 with text
     originalName: 
-    pivot: {x: 0.5072046, y: -0.0041617122}
+    pivot: {x: 0.43991855, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,9 +137,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 347
-      height: 1682
-    spriteID: 08675f2d371f24748b1bdc12c862404a
+      width: 491
+      height: 1808
+    spriteID: 44a2bf3401b10884594610add28207a4
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,25 +153,25 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 1741631501
+      value0: 1787371909
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: cat 1.6 16x16 animation
+    name: cat 16x16 with text
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: cat 1.6 16x16 animation
+    - name: cat 16x16 with text
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
         x: 0
-        y: 7
-        width: 347
-        height: 1682
-      spriteId: 08675f2d371f24748b1bdc12c862404a
+        y: 0
+        width: 491
+        height: 1808
+      spriteId: 44a2bf3401b10884594610add28207a4
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -181,5 +181,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 352, y: 1696}
+  canvasSize: {x: 432, y: 1696}
   previousTextureSize: {x: 512, y: 2048}
