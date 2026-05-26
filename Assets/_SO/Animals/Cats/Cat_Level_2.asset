@@ -15,7 +15,7 @@ MonoBehaviour:
   animalName: "\u043A\u043E\u0442\u043E\u043D\u0451\u043A"
   level: 2
   sprite: {fileID: -3061489288428230899, guid: c82cbd52a3b684c49822bb804ff71788, type: 3}
-  pawsPerSecond: 2.5
+  pawsPerSecond: 2
   mergeCost: 40
   nextLevel: {fileID: 11400000, guid: 948e48590202fd248bcf303ce485c657, type: 2}
   story: "\u0423\u0436\u0435 \u0434\u043E\u0432\u0435\u0440\u044F\u0435\u0442 \u043B\u044E\u0434\u044F\u043C

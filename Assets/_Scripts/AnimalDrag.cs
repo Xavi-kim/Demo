@@ -3,9 +3,7 @@ using UnityEngine;
 public class AnimalDrag : MonoBehaviour
 {
     private Camera mainCamera;
-    private Vector3 offset;
     private Vector3 startPosition;
-
     private AnimalView animalView;
 
     void Awake()
@@ -17,19 +15,17 @@ public class AnimalDrag : MonoBehaviour
     void OnMouseDown()
     {
         startPosition = transform.position;
-
-        Vector3 mouseWorld = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-        mouseWorld.z = transform.position.z;
-
-        offset = transform.position - mouseWorld;
     }
 
     void OnMouseDrag()
     {
-        Vector3 mouseWorld = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 mouseScreen = Input.mousePosition;
+        mouseScreen.z = Mathf.Abs(mainCamera.transform.position.z);
+
+        Vector3 mouseWorld = mainCamera.ScreenToWorldPoint(mouseScreen);
         mouseWorld.z = transform.position.z;
 
-        transform.position = mouseWorld + offset;
+        transform.position = mouseWorld;
     }
 
     void OnMouseUp()
@@ -49,6 +45,12 @@ public class AnimalDrag : MonoBehaviour
         }
 
         AnimalView targetAnimal = nearestCell.currentAnimal;
+
+        if (targetAnimal == animalView)
+        {
+            ReturnToStart();
+            return;
+        }
 
         if (CanMergeWith(targetAnimal))
         {
@@ -74,9 +76,7 @@ public class AnimalDrag : MonoBehaviour
         AnimalData nextData = animalView.data.nextLevel;
 
         if (animalView.currentCell != null)
-        {
             animalView.currentCell.Clear();
-        }
 
         Destroy(targetAnimal.gameObject);
 
@@ -90,9 +90,7 @@ public class AnimalDrag : MonoBehaviour
     void MoveToCell(GridCell targetCell)
     {
         if (animalView.currentCell != null)
-        {
             animalView.currentCell.Clear();
-        }
 
         animalView.currentCell = targetCell;
         targetCell.SetAnimal(animalView);
